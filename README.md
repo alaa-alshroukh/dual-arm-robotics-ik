@@ -1,280 +1,232 @@
-# \# Generative Deep Learning for Dual-Arm Robot Inverse Kinematics
+# Dual-Arm Robot Inverse Kinematics
 
-# 
+**Generative Deep Learning with CVAE and WAE-MMD**
 
-# !\[Dual-Arm Robot](dualarm\_robot\_hd.png)
+<p align="center">
+  <img src="dualarm_robot_hd.png" width="600" alt="Dual-Arm Robot">
+</p>
 
-# 
+## Project Overview
 
-# \## Project Overview
+This research project investigates generative deep learning approaches for solving inverse kinematics (IK) in redundant dual-arm robotic systems with 14 degrees of freedom (DoF).
 
-# 
+The objective is to learn the one-to-many mapping between desired end-effector poses and feasible joint configurations using conditional generative neural networks.
 
-# This research project investigates generative deep learning
+Unlike deterministic approaches, generative models aim to capture multiple possible joint configurations corresponding to the same target pose.
 
-# approaches for solving inverse kinematics (IK) in redundant
+Developed during a research internship at **Chemnitz University of Technology, Germany**.
 
-# dual-arm robotic systems with 14 degrees of freedom (DoF).
+## Project Highlights
 
-# 
+- Dual-arm robotic system with 14 degrees of freedom
+- Synthetic dataset containing 100,000 robotic configurations
+- Implementation and evaluation of conditional generative models
+- Hyperparameter optimization using Optuna
+- Forward kinematics-based performance evaluation
+- Latent space and topological data analysis
+- 63.1% reduction in mean position error under the model comparison protocol
 
-# The objective is to learn the one-to-many mapping between
+## Technologies
 
-# desired end-effector poses and feasible joint configurations
+- **Programming:** Python
+- **Deep Learning:** PyTorch
+- **Generative Models:** CVAE, WAE-MMD
+- **Robotics:** PyBullet, URDF, Forward and Inverse Kinematics
+- **Data Processing:** NumPy, Pandas
+- **Optimization:** Optuna
+- **Visualization:** Matplotlib, UMAP, t-SNE
+- **Analysis:** Topological Data Analysis (TDA)
 
-# using conditional generative neural networks.
+## Problem Formulation
 
-# 
+The inverse kinematics problem is formulated as a conditional generative learning task.
 
-# Developed during a research internship at Chemnitz
+**Input:**
 
-# University of Technology.
+- Right end-effector position and orientation
+- Left end-effector position and orientation
+- Total input dimensions: 14
 
-# 
+**Output:**
 
-# \## Technologies
+- Seven joint angles for the right robotic arm
+- Seven joint angles for the left robotic arm
+- Total output dimensions: 14
 
-# 
+The generative approach addresses the redundancy of the robotic system, where multiple joint configurations can correspond to the same end-effector poses.
 
-# \- Python
+## Dataset
 
-# \- PyTorch
+The experimental dataset consists of 100,000 synthetic robotic configurations.
 
-# \- PyBullet
+| Parameter | Value |
+|---|---:|
+| Total configurations | 100,000 |
+| Degrees of freedom | 14 |
+| Input dimensions | 14 |
+| Output dimensions | 14 |
+| Training samples | 60,000 |
+| Validation samples | 20,000 |
+| Test samples | 20,000 |
 
-# \- NumPy
+Each sample contains joint configurations and corresponding end-effector positions and orientations.
 
-# \- Pandas
+## Methodology
 
-# \- Matplotlib
+1. Synthetic robotic dataset generation
+2. Data preprocessing
+3. Conditional generative model development
+4. Neural network training
+5. Hyperparameter optimization
+6. Forward kinematics-based evaluation
+7. Latent space analysis
+8. Decoder-only sampling and evaluation
 
-# \- Optuna
+## Model Architectures
 
-# \- Conditional Variational Autoencoders (CVAE)
+### Conditional Variational Autoencoder (CVAE)
 
-# \- Wasserstein Autoencoders (WAE-MMD)
+The CVAE learns a conditional latent representation of joint configurations associated with desired end-effector poses.
 
-# \- Forward and Inverse Kinematics
+The decoder generates joint configurations conditioned on the target poses and latent variables.
 
-# \- Topological Data Analysis (TDA)
+### CVAE with WAE-MMD
 
-# 
+This approach incorporates Maximum Mean Discrepancy (MMD) regularization to improve the alignment of the latent distribution with the prior distribution.
 
-# \## Methodology
+The objective is to improve the quality of the learned latent representation and generated robotic configurations.
 
-# 
+## Robot Simulation
 
-# \- Synthetic robotic dataset generation
+The following animation illustrates trajectory interpolation in the dual-arm robotic system.
 
-# \- Conditional generative model development
+<p align="center">
+  <img src="interpolation_trajectory.gif" width="550" alt="Robot Trajectory Interpolation">
+</p>
 
-# \- Neural network training and hyperparameter optimization
+## Experimental Results
 
-# \- Forward kinematics-based evaluation
+### Model Comparison
 
-# \- Position and orientation error analysis
+Evaluation on 20,000 samples.
 
-# \- Latent space visualization
+| Model | Mean Position Error (m) | Mean Rotation Error (rad) |
+|---|---:|---:|
+| CVAE | 0.06985 | 0.19567 |
+| CVAE + WAE-MMD | **0.02574** | **0.07052** |
 
-# \- Decoder-only sampling and evaluation
+Under this evaluation protocol, the CVAE + WAE-MMD model achieved:
 
-# 
+- **63.1% reduction in mean position error**
+- **64.0% reduction in mean rotation error**
+- Mean position error of approximately **2.57 cm**
 
-# \## Dataset
+### Decoder-Only Evaluation
 
-# 
+Best-of-32 sampling on 20,000 samples.
 
-# The experimental dataset consists of 100,000 robotic
+| Model | Mean Position Error (m) | Mean Rotation Error (rad) |
+|---|---:|---:|
+| CVAE | 0.42138 | 1.09674 |
+| C(W)AE | 0.47267 | 1.12712 |
 
-# configurations.
+The decoder-only results highlight remaining challenges in independent inverse kinematics generation and latent prior sampling.
 
-# 
+The reconstruction-oriented model comparison and decoder-only evaluation represent different evaluation settings and should not be interpreted as equivalent measures of independent IK performance.
 
-# \- Input: Two end-effector poses (14 dimensions)
+### Detailed Results
 
-# \- Output: Joint configurations (14 dimensions)
+- [Model Comparison](model_comparison.csv)
+- [Decoder-Only Evaluation](model_comparison_decoder_only.csv)
 
-# \- Training samples: 60,000
+## Latent Space Analysis
 
-# \- Validation samples: 20,000
+The project investigates the structure of learned latent representations using dimensionality reduction and topological analysis.
 
-# \- Test samples: 20,000
+<p align="center">
+  <img src="latent_space_umap_tsne.png" width="700" alt="Latent Space Analysis">
+</p>
 
-# 
+### Topological Data Analysis
 
-# \## Robot Simulation
+Persistent homology and topological analysis were explored to investigate the structure of the learned latent spaces.
 
-# 
+<p align="center">
+  <img src="latent_rips_and_persistence_cvae_val.png" width="650" alt="CVAE Topological Analysis">
+</p>
 
-# !\[Trajectory Interpolation](interpolation\_trajectory.gif)
+<p align="center">
+  <img src="latent_rips_and_persistence_cwwae_val.png" width="650" alt="CWAE Topological Analysis">
+</p>
 
-# 
+### Trajectory Interpolation
 
-# \## Experimental Results
+<p align="center">
+  <img src="interpolation_trajectory.png" width="650" alt="Trajectory Interpolation Results">
+</p>
 
-# 
+## Repository Structure
 
-# \### Model Comparison
+| File or Folder | Description |
+|---|---|
+| train_cvae.py | CVAE model training |
+| train_cwae.py | Conditional WAE model training |
+| evaluate_cvae.py | CVAE model evaluation |
+| evaluate_cwae.py | CWAE model evaluation |
+| dualarm.py | Dual-arm robotics utilities |
+| process_data.py | Dataset preprocessing |
+| consistency_correction.py | Consistency correction |
+| latent_topology.py | Topological data analysis |
+| latent_cvae.py | CVAE latent space analysis |
+| latent_cwae.py | CWAE latent space analysis |
+| robot_illustration.py | Robot illustration |
+| visualise.py | Visualization utilities |
+| best_config_7.json | Model configuration |
+| best_config_11.json | Model configuration |
+| models/ | Additional model configurations |
+| meshes/ | Robot geometry |
+| dualarm_hands.urdf | Robot description |
+| requirements.txt | Python dependencies |
 
-# 
+## Installation and Dependencies
 
-# Evaluation on 20,000 samples:
+The project was developed using Python and PyTorch.
 
-# 
+Python dependencies are listed in `requirements.txt`.
 
-# | Model | Position Error (m) | Rotation Error (rad) |
+Dataset files and trained model checkpoints are not included in this repository.
 
-# |---|---:|---:|
+Full experimental reproduction requires the corresponding datasets, model checkpoints, external dependencies and environment configuration.
 
-# | CVAE | 0.06985 | 0.19567 |
+## Key Contributions
 
-# | CVAE + WAE-MMD | 0.02574 | 0.07052 |
+- Development of conditional generative models for robotic inverse kinematics
+- Synthetic dataset generation and preprocessing
+- Neural network training and hyperparameter optimization
+- Quantitative evaluation of position and orientation errors
+- Analysis of latent representations
+- Investigation of decoder-only inference limitations
+- Robot simulation and trajectory visualization
 
-# 
+## Future Work
 
-# Under this evaluation protocol, the CVAE + WAE-MMD
+- Improve decoder-only inference accuracy
+- Optimize conditional latent prior distributions
+- Improve generalization to unseen target poses
+- Integrate collision-aware inverse kinematics
+- Investigate real-time inference performance
+- Evaluate deployment on physical robotic systems
 
-# model achieved approximately:
+## Author
 
-# 
+**Alaa Alshroukh**
 
-# \- 63.1% reduction in mean position error
+M.Sc. Neurorobotics | B.Sc. Mechatronics
 
-# \- 64.0% reduction in mean rotation error
+Chemnitz University of Technology, Germany
 
-# 
+Research interests:
 
-# \### Decoder-Only Evaluation
+Artificial Intelligence | Machine Learning | Generative AI | Robot Learning | Robotics
 
-# 
-
-# Best-of-32 sampling on 20,000 samples:
-
-# 
-
-# | Model | Position Error (m) | Rotation Error (rad) |
-
-# |---|---:|---:|
-
-# | CVAE | 0.42138 | 1.09674 |
-
-# | C(W)AE | 0.47267 | 1.12712 |
-
-# 
-
-# The decoder-only results highlight the remaining
-
-# challenges in independent inverse kinematics generation
-
-# and latent prior sampling.
-
-# 
-
-# Detailed results are available in the CSV files.
-
-# 
-
-# \## Latent Space Analysis
-
-# 
-
-# !\[Latent Space](latent\_space\_umap\_tsne.png)
-
-# 
-
-# The project also investigates latent space representations
-
-# using dimensionality reduction and topological analysis.
-
-# 
-
-# \## Repository Structure
-
-# 
-
-# \- train\_cvae.py: CVAE model training
-
-# \- train\_cwae.py: Conditional WAE model training
-
-# \- evaluate\_cvae.py: CVAE evaluation
-
-# \- evaluate\_cwae.py: CWAE evaluation
-
-# \- dualarm.py: Dual-arm robotics utilities
-
-# \- process\_data.py: Dataset preprocessing
-
-# \- latent\_topology.py: Topological analysis
-
-# \- latent\_cvae.py: CVAE latent space analysis
-
-# \- latent\_cwae.py: CWAE latent space analysis
-
-# \- visualise.py: Visualization
-
-# \- requirements.txt: Python dependencies
-
-# \- models/: Model configurations
-
-# \- meshes/: Robot geometry
-
-# \- dualarm\_hands.urdf: Robot description
-
-# 
-
-# \## Installation
-
-# 
-
-# The project uses Python and PyTorch.
-
-# 
-
-# Dependencies are listed in requirements.txt.
-
-# 
-
-# Dataset files and trained model checkpoints are not
-
-# included in this repository. Full reproduction requires
-
-# the corresponding data, model weights and environment
-
-# configuration.
-
-# 
-
-# \## Future Work
-
-# 
-
-# \- Improve decoder-only inference accuracy
-
-# \- Optimize conditional latent prior distributions
-
-# \- Improve generalization to unseen target poses
-
-# \- Integrate collision-aware inverse kinematics
-
-# \- Evaluate real-time robotic applications
-
-# 
-
-# \## Author
-
-# 
-
-# Alaa Alshroukh
-
-# 
-
-# M.Sc. Neurorobotics
-
-# B.Sc. Mechatronics
-
-# 
-
-# Research interests: Artificial Intelligence, Machine
-
-# Learning, Generative Models and Robotics.
-
+[GitHub Profile](https://github.com/alaa-alshroukh)
