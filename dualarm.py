@@ -96,7 +96,7 @@ class DualArmRobot(object):
        # Define the necessary parameters
        self._name = "DualArmRobot"
        if urdf_path is None:
-        urdf_path = "/home/alaa/internship/lib/python3.10/site-packages/jrl/urdfs/dualarm/dualarm_hands.urdf"
+        urdf_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dualarm_hands.urdf")
        self.urdf_path = urdf_path
        self.right_end_effector_name = right_end_effector_name
        self.left_end_effector_name = left_end_effector_name

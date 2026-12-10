@@ -1,0 +1,4 @@
+# Additional dependencies for dualarm.py; versions not established in original freeze.
+geometrout
+pykin
+klampt

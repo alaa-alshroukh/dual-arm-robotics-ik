@@ -240,10 +240,10 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     # Paths (adjust to your environment)
-    base_dir = '/home/alaa/internship/New1/ikflow'
-    data_dir = '/home/alaa/internship/New1/ikflow'
-    model_path = '/home/alaa/internship/New1/ikflow/trained_cvae_7_best.pth'
-    config_path = '/home/alaa/internship/New1/ikflow/best_config_7.json'
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    data_dir = os.path.join(base_dir, 'processed')
+    model_path = os.path.join(base_dir, 'checkpoints', 'trained_cvae_7_best.pth')
+    config_path = os.path.join(base_dir, 'best_config_7.json')
     urdf_path = os.path.join(base_dir, 'dualarm_hands.urdf')
 
     # How many samples and solutions

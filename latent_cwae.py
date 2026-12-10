@@ -14,10 +14,13 @@ from ripser import ripser
 from persim import plot_diagrams
 
 # ========= Paths (from your evaluate code) =========
-BASE = os.path.expanduser('~/ikflow')
+BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, 'processed')
-CKPT = '/scratch/alshr/trained_cwae_11_best_priorfinetune.pth'
-CFG  = '/scratch/alshr/best_config_11.json'
+CKPT = os.path.join(BASE, 'checkpoints', 'trained_cwae_11_best_priorfinetune.pth')
+CFG  = os.path.join(BASE, 'best_config_11.json')
+_run_config = os.path.join(os.path.dirname(CKPT), os.path.basename(CFG))
+if os.path.isfile(_run_config):
+    CFG = _run_config
 
 # ========= Load scalers and validation data =========
 x_scaler   = joblib.load(os.path.join(DATA, 'x_scaler_fixed.pkl'))

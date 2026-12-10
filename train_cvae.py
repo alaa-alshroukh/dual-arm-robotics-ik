@@ -15,10 +15,11 @@ from torch.optim.swa_utils import AveragedModel
 from roboticstoolbox import ERobot
 
 # =================== Paths (v7) ===================
-base_dir = os.path.expanduser('~/ikflow')
+base_dir = os.path.dirname(os.path.abspath(__file__))
 data_dir = os.path.join(base_dir, 'processed')
 
-ckpt_root = '/scratch/alshr/'
+ckpt_root = os.path.join(base_dir, 'checkpoints')
+os.makedirs(ckpt_root, exist_ok=True)
 model_path_best = os.path.join(ckpt_root, 'trained_cvae_7_best.pth')
 model_path_last = os.path.join(ckpt_root, 'trained_cvae_7_last.pth')
 fknet_path_best = os.path.join(ckpt_root, 'trained_fknet_7_best.pth')

@@ -10,10 +10,11 @@ from torch.optim.lr_scheduler import StepLR
 from roboticstoolbox import ERobot
 
 # =================== Paths ===================
-base_dir   = os.path.expanduser('~/ikflow')
+base_dir   = os.path.dirname(os.path.abspath(__file__))
 data_dir   = os.path.join(base_dir, 'processed')
 
-ckpt_root = '/scratch/alshr/'
+ckpt_root = os.path.join(base_dir, 'checkpoints')
+os.makedirs(ckpt_root, exist_ok=True)
 model_path_best          = os.path.join(ckpt_root, 'trained_cwae_11_best.pth')
 model_path_last          = os.path.join(ckpt_root, 'trained_cwae_11_last.pth')
 model_path_best_distill  = os.path.join(ckpt_root, 'trained_cwae_11_best_priorfinetune.pth')

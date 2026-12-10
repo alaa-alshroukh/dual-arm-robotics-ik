@@ -2,11 +2,14 @@ import os, json, numpy as np, torch, torch.nn as nn, torch.nn.functional as F, j
 from roboticstoolbox import ERobot
 
 # ---------- Paths ----------
-BASE = os.path.expanduser('~/ikflow')
+BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, 'processed')
 URDF = os.path.join(BASE, 'dualarm_hands.urdf')
-CKPT = '/scratch/alshr/trained_cwae_11_best_priorfinetune.pth'  
-CFG  = '/scratch/alshr/best_config_11.json'
+CKPT = os.path.join(BASE, 'checkpoints', 'trained_cwae_11_best_priorfinetune.pth')  
+CFG  = os.path.join(BASE, 'best_config_11.json')
+_run_config = os.path.join(os.path.dirname(CKPT), os.path.basename(CFG))
+if os.path.isfile(_run_config):
+    CFG = _run_config
 
 # ---------- Load data/scalers ----------
 x_scaler = joblib.load(os.path.join(DATA,'x_scaler_fixed.pkl'))
@@ -126,7 +129,7 @@ y_pred_real = y_scaler.inverse_transform(y_pred_s)
 # ---------- Optional: estimate constant wrist orientation offsets ----------
 def estimate_offsets(q_pred, X_pose, n_fit=2000):
     n=min(n_fit, len(q_pred))
-    idx=np.random.permutation(len(q_pred))[:n]
+    idx=np.random.default_rng(42).permutation(len(q_pred))[:n]
     def collect(quat_slice):
         src=[]; tgt=[]
         for i in idx:
@@ -143,8 +146,8 @@ def estimate_offsets(q_pred, X_pose, n_fit=2000):
     return dL, dR
 
 # ---------- Evaluate ----------
-def evaluate(qs, X_pose, use_calib=True):
-    if use_calib: dL,dR = estimate_offsets(qs, X_pose)
+def evaluate(qs, X_pose, use_calib=False, calibration=None):
+    if use_calib: dL,dR = calibration
     else: dL,dR = np.array([0,0,0,1]), np.array([0,0,0,1])
 
     pos_e=[]; rotL=[]; rotR=[]
@@ -168,5 +171,12 @@ def evaluate(qs, X_pose, use_calib=True):
     print(f"  Right rot: mean {mR:.2f} | median {mdR:.2f} | p95 {p95R:.2f}")
 
 # Run
-evaluate(y_pred_real, X_test_real, use_calib=True)
+# Fit calibration on validation predictions only, never on test targets.
+X_val_real = x_scaler.inverse_transform(np.load(os.path.join(DATA, 'X_val_scaled_fixed.npy')))
+X_val_cond = stack_pos_quat(pos_scaler.transform(X_val_real[..., POS_IDX]), normalize_quats_np(X_val_real[..., QUAT_IDX]))
+with torch.no_grad():
+    Xv = torch.tensor(X_val_cond, dtype=torch.float32, device=device)
+    y_val_pred = y_scaler.inverse_transform(model.decode(model.prior_mu(Xv), Xv).cpu().numpy())
+calibration = estimate_offsets(y_val_pred, X_val_real)
+evaluate(y_pred_real, X_test_real, use_calib=True, calibration=calibration)
 evaluate(y_pred_real, X_test_real, use_calib=False)

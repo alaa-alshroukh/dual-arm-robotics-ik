@@ -7,7 +7,7 @@ from tqdm import tqdm
 from roboticstoolbox import ERobot
 
 # --------- Paths ---------
-base_dir = os.path.expanduser('~/ikflow')
+base_dir = os.path.dirname(os.path.abspath(__file__))
 data_dir = os.path.join(base_dir, 'processed')
 
 # original files (as you currently have)

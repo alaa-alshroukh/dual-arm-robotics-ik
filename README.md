@@ -21,7 +21,7 @@ Developed during a research internship at **Chemnitz University of Technology, G
 - Dual-arm robotic system with 14 degrees of freedom
 - Synthetic dataset containing 100,000 robotic configurations
 - Implementation and evaluation of conditional generative models
-- Hyperparameter optimization using Optuna
+- Hyperparameter configuration and model experimentation
 - Forward kinematics-based performance evaluation
 - Latent space and topological data analysis
 - 63.1% reduction in mean position error under the model comparison protocol
@@ -33,7 +33,7 @@ Developed during a research internship at **Chemnitz University of Technology, G
 - **Generative Models:** CVAE, WAE-MMD
 - **Robotics:** PyBullet, URDF, Forward and Inverse Kinematics
 - **Data Processing:** NumPy, Pandas
-- **Optimization:** Optuna
+- **Optimization:** Saved hyperparameter configurations
 - **Visualization:** Matplotlib, UMAP, t-SNE
 - **Analysis:** Topological Data Analysis (TDA)
 
@@ -127,12 +127,12 @@ Best-of-32 sampling on 20,000 samples.
 
 | Model | Mean Position Error (m) | Mean Rotation Error (rad) |
 |---|---:|---:|
-| CVAE | 0.42138 | 1.09674 |
+| CVAE | 0.42138 | 1.10967 |
 | C(W)AE | 0.47267 | 1.12712 |
 
 The decoder-only results highlight remaining challenges in independent inverse kinematics generation and latent prior sampling.
 
-The reconstruction-oriented model comparison and decoder-only evaluation represent different evaluation settings and should not be interpreted as equivalent measures of independent IK performance.
+These are archived experimental results. The exact model-comparison protocol and checkpoint provenance have not been independently established. The two tables must not be interpreted as equivalent measures of independent IK performance. Current evaluation scripts use conditional-prior means, not best-of-32 sampling, and fit orientation calibration on validation predictions only. No new metrics were generated during repository cleanup.
 
 ### Detailed Results
 
@@ -190,13 +190,27 @@ Persistent homology and topological analysis were explored to investigate the st
 
 ## Installation and Dependencies
 
-The project was developed using Python and PyTorch.
+Research archive; not an end-to-end verified release. Python 3.10 is a suggested starting environment, not a tested compatibility guarantee. Git and a C/C++ build toolchain may be needed for Robotics Toolbox.
 
-Python dependencies are listed in `requirements.txt`.
+```bash
+python -m venv .venv
+# Activate the environment (Windows: .venv\Scripts\activate; Linux: source .venv/bin/activate)
+python -m pip install -r requirements.txt
+```
 
-Dataset files and trained model checkpoints are not included in this repository.
+For `dualarm.py`, also install `requirements-robotics.txt`. Its additional package versions are not verified. Install only trusted dependencies and use trusted local checkpoint and scaler files.
 
-Full experimental reproduction requires the corresponding datasets, model checkpoints, external dependencies and environment configuration.
+### Research workflow
+
+1. Place the authorized original `data_rtb_quat.hdf5` in the repository root.
+2. Run `python process_data.py` to create the 60/20/20 splits and scalers.
+3. Run `python consistency_correction.py` to generate corrected pose arrays and the fixed scaler. Check joint ordering, units and frame conventions against the original data.
+4. Run `python train_cvae.py` or `python train_cwae.py` to train and save artifacts in `checkpoints/`. Training creates the position scaler when needed.
+5. Run `python evaluate_cvae.py` or `python evaluate_cwae.py` with matching trained checkpoints, configs and scalers. Evaluation reports degrees for rotation; archived CSVs use radians.
+
+The visualization and latent-analysis scripts are research utilities and may require matching historical model architectures or additional setup (including LaTeX for PGF output). Dataset and checkpoint files are not included. The archived results have not been reproduced from this snapshot.
+
+See [Publication and reproducibility notes](REVIEW_NOTES.md) before sharing.
 
 ## Key Contributions
 

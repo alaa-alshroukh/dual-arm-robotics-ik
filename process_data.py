@@ -58,7 +58,7 @@ def load_data_and_scalers(directory, filepath):
 
 # === Run Preprocessing ===
 if __name__ == '__main__':
-    base_dir = os.path.expanduser('~/ikflow')
+    base_dir = os.path.dirname(os.path.abspath(__file__))
     output_dir = os.path.join(base_dir, 'processed')
     data_file = os.path.join(base_dir, 'data_rtb_quat.hdf5')
 

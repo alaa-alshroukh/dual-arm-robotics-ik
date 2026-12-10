@@ -10,7 +10,7 @@ p.connect(p.DIRECT)
 p.setAdditionalSearchPath(pybullet_data.getDataPath())
 
 # Load your robot URDF
-urdf_path = os.path.expanduser("~/ikflow/dualarm_hands.urdf")
+urdf_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dualarm_hands.urdf")
 robot = p.loadURDF(urdf_path, useFixedBase=True)
 
 # Set camera parameters

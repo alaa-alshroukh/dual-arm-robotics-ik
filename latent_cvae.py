@@ -32,10 +32,13 @@ mpl.rcParams.update({
 })
 
 # ========= Paths (match your CVAE v7 setup) =========
-BASE = os.path.expanduser('~/ikflow')
+BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, 'processed')
-CKPT = '/scratch/alshr/trained_cvae_7_best.pth'   # <-- CVAE checkpoint
-CFG  = '/scratch/alshr/best_config_7.json'        # <-- CVAE config
+CKPT = os.path.join(BASE, 'checkpoints', 'trained_cvae_7_best.pth')   # <-- CVAE checkpoint
+CFG  = os.path.join(BASE, 'best_config_7.json')        # <-- CVAE config
+_run_config = os.path.join(os.path.dirname(CKPT), os.path.basename(CFG))
+if os.path.isfile(_run_config):
+    CFG = _run_config
 
 # ========= Load scalers and validation data =========
 x_scaler   = joblib.load(os.path.join(DATA, 'x_scaler_fixed.pkl'))
