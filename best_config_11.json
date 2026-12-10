@@ -1,0 +1,23 @@
+{
+  "joint_dim": 14,
+  "pose_dim": 14,
+  "latent_dim": 64,
+  "hidden_dim": 1024,
+  "learning_rate": 0.001,
+  "w_joint": 2.0,
+  "w_pos": 12.0,
+  "w_rot": 4.0,
+  "w_pos_urdf": 8.0,
+  "w_rot_urdf": 20.0,
+  "alpha_cos": 0.4,
+  "mu_noise_init": 0.03,
+  "mu_noise_off_frac": 0.35,
+  "lambda_w2": 0.005,
+  "lambda_mmd": 0.008,
+  "beta_zprior": 0.75,
+  "beta_reverse": 0.05,
+  "fk_pretrain_epochs": 25,
+  "fk_consistency_epochs": 6,
+  "epochs": 80,
+  "grad_clip": 1.0
+}

@@ -1,0 +1,17 @@
+<robot name="simple_sphere">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.05"/> <!-- Adjust the radius as needed -->
+      </geometry>
+      <material name="some_color">
+        <color rgba="1 0 0 1"/> <!-- Red color -->
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+</robot>

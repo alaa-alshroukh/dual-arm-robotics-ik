@@ -1,0 +1,10 @@
+{
+  "pose_dim": 14,
+  "joint_dim": 14,
+  "latent_dim": 192,
+  "hidden_dim": 1536,
+  "learning_rate": 0.001,
+  "beta": 0.01,
+  "seed": 42,
+  "temp": 1.0
+}
